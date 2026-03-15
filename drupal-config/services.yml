@@ -1,0 +1,26 @@
+parameters:
+  cors.config:
+    enabled: true
+    # Set allowed origins. Use '*' for development; restrict in production.
+    allowedOrigins:
+      - '*'
+    # Allowed headers for the CORS request.
+    allowedHeaders:
+      - Content-Type
+      - Authorization
+      - X-CSRF-Token
+      - Accept
+      - Origin
+    # Allowed HTTP methods.
+    allowedMethods:
+      - GET
+      - POST
+      - OPTIONS
+      - PATCH
+      - DELETE
+    # Whether to allow credentials (cookies, authorization headers).
+    supportsCredentials: false
+    # Max age for preflight cache (in seconds).
+    maxAge: 3600
+    # Headers exposed to the browser.
+    exposedHeaders: false

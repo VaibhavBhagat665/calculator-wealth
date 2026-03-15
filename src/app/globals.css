@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ─── Brand Colors ─── */
+  --color-brand-blue: #224c87;
+  --color-brand-blue-light: #2d63b0;
+  --color-brand-blue-dark: #1a3a68;
+  --color-brand-red: #da3832;
+  --color-brand-red-light: #e55a55;
+  --color-brand-grey: #919090;
+  --color-brand-grey-light: #b8b7b7;
+  --color-brand-grey-dark: #6b6a6a;
+
+  /* ─── Semantic Tokens ─── */
+  --color-background: #f8f9fb;
+  --color-foreground: #1a1a2e;
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a2e;
+  --color-muted: #f1f3f7;
+  --color-muted-foreground: #6b6a6a;
+  --color-border: #e2e4e9;
+  --color-input: #e2e4e9;
+  --color-ring: #224c87;
+
+  /* ─── Phase Colors ─── */
+  --color-phase-gogo: #224c87;
+  --color-phase-slowgo: #919090;
+  --color-phase-nogo: #da3832;
+  --color-phase-accumulation: #2d63b0;
+
+  /* ─── Typography ─── */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* ─── Radius ─── */
+  --radius-lg: 0.75rem;
+  --radius-md: 0.5rem;
+  --radius-sm: 0.25rem;
+}
+
+/* ─── Google Font Import ─── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+/* ─── Base Styles ─── */
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-muted);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-grey);
+  border-radius: 3px;
+}
+
+/* ─── Phase Badge Styles ─── */
+.phase-badge-gogo {
+  background: linear-gradient(135deg, #224c87 0%, #2d63b0 100%);
+  color: white;
+}
+.phase-badge-slowgo {
+  background: linear-gradient(135deg, #6b6a6a 0%, #919090 100%);
+  color: white;
+}
+.phase-badge-nogo {
+  background: linear-gradient(135deg, #da3832 0%, #e55a55 100%);
+  color: white;
+}
+
+/* ─── Result Card Gradient ─── */
+.result-gradient {
+  background: linear-gradient(135deg, #224c87 0%, #1a3a68 50%, #2d63b0 100%);
+}
+
+/* ─── Sankey Link Transition ─── */
+.sankey-link {
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+.sankey-link:hover {
+  filter: brightness(1.1);
+}
+
+/* ─── Slider Value Animation ─── */
+@keyframes value-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.value-animate {
+  animation: value-pop 0.3s ease-out;
+}
+
+/* ─── Glassmorphism ─── */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ─── Disclaimer ─── */
+.disclaimer-bar {
+  background: #1a1a2e;
+  color: #b8b7b7;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
